@@ -35,7 +35,7 @@
     --card-bg: rgba(15, 15, 20, 0.75);
 }
 
-* {
+- {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -303,6 +303,36 @@ body {
     letter-spacing: 0.5px;
 }
 
+/* BACK BUTTON */
+.back-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 18px;
+    border: 2px solid var(--neon-red);
+    border-radius: 12px;
+    background: #080002;
+    color: #ffffff;
+    font-family: 'Poppins-Bold', 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(255, 0, 61, 0.3), inset 0 0 10px rgba(255, 0, 61, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.back-btn:hover {
+    background: var(--neon-red);
+    color: #ffffff;
+    box-shadow: 0 0 28px rgba(255, 0, 61, 0.85), 0 0 12px var(--neon-red);
+    transform: translateY(-2px);
+}
+
 @media (max-width: 480px) {
     .header-title {
         font-size: 20px;
@@ -385,11 +415,25 @@ body {
             <p class="store-note">Note: Store hours are tentative, it depends on the seller.</p>
         </div>
 
+        <!-- BACK TO LOGIN BUTTON -->
+        <button type="button" class="back-btn" onclick="goBack()">
+            <i class="ph ph-arrow-left"></i>
+            <span>BACK TO LOGIN</span>
+        </button>
+
     </div>
 
 </div>
 
 <script>
+function goBack() {
+    if (window.history.length > 1) {
+        window.history.back();
+    } else {
+        window.location.href = "login.html";
+    }
+}
+
 window.addEventListener("load", function () {
     // Particle Background Initialization
     const bg = document.getElementById("background");
